@@ -1,0 +1,9 @@
+.venv
+__pycache__
+paq8px.exe
+*.paq8px217
+*.tar
+.env
+.vscode
+build/
+dist/
