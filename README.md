@@ -1,6 +1,6 @@
 # rawarch
 
-Lossless(-30%) archiver for folders of Sony ARW2 files.
+Lossless(-32%) archiver for folders of Sony ARW2 files.
 ```
 raws.tar                      226073600 bytes (215.6 MiB)
 raws.7z                       196093925 bytes (187.0 MiB)
