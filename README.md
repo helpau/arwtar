@@ -1,6 +1,16 @@
 # rawarch
 
 Lossless(-30%) archiver for folders of Sony ARW2 files (and JPG helpers).
+```
+raws.tar                      226073600 bytes (215.6 MiB)
+raws.7z                       196093925 bytes (187.0 MiB)
+raws.tar.7z                   190683145 bytes (181.8 MiB)
+raws.tar.paq8px217            158375254 bytes (151.0 MiB)
+___
+raws.arw_jpegxl.arwtar        152417462 bytes (145.4 MiB)
+raws.arw_batch_flip.arwtar    152402295 bytes (145.3 MiB)
+raws.video.arwtar.br          149391827 bytes (142.5 MiB)
+```
 
 ## Run
 

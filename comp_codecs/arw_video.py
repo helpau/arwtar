@@ -68,7 +68,7 @@ def video_comp(files, ffmpeg):
         raw = b"".join((m >> 1).astype("<u2").tobytes() for m in enc_mos)
         with tempfile.TemporaryDirectory(dir=TMP) as tmp:
             dst = os.path.join(tmp, "v.mkv")
-            # TODO: точно не лучшие настройки
+            # X264 -preset veryslow is pretty effective too
             ffmpeg_run(ffmpeg, [
                 "-f", "rawvideo", "-pix_fmt", "gray10le",
                 "-s", f"{w}x{h}", "-framerate", "1", "-i", "pipe:0",
@@ -77,11 +77,11 @@ def video_comp(files, ffmpeg):
                 "-pix_fmt", "gray10le", dst
             ], raw)
             enc = open(dst, "rb").read()
+            # TODO: compress low(broetli?)
         low = b"".join(np.packbits((m & 1).astype(np.uint8).reshape(-1)).tobytes()
                        for m in enc_mos)
     out += struct.pack("<I", len(enc)) + enc
     out += struct.pack("<I", len(low)) + low
-    # TODO: metainfo не сжимается
     return bytes(out), {"files": info, "w": enc_mos[0].shape[1] if enc_mos else 0,
                         "h": enc_mos[0].shape[0] if enc_mos else 0,
                         "order": order}

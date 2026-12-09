@@ -48,7 +48,7 @@ def compress(folder, archive, codec, ffmpeg, jpegtran):
         payload, info = video_comp(files, find_ffmpeg(ffmpeg))
     else:
         raise SystemExit(f"unknown codec: {codec}")
-    # TODO: сжимать его и нижние биты
+    # TODO: compress metainfo
     header = json.dumps({"codec": codec, "info": info,
                          "files": [{"name": n, "size": len(d)} for n, d in files]},
                         separators=(',', ':'),
